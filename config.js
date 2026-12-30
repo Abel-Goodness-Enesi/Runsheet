@@ -1,0 +1,1 @@
+window.FIREBASE_CONFIG = {apiKey:"AIzaSyCUuVr9Kxdu-OtAfyx9m4u1zDpcevzZB1c",authDomain:"alpha-runsheet.firebaseapp.com",projectId:"alpha-runsheet",storageBucket:"alpha-runsheet.firebasestorage.app",messagingSenderId:"678715920136",appId:"1:678715920136:web:6929d26d66cc31e29826bd"};
