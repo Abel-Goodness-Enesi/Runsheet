@@ -4,6 +4,7 @@
 <meta name="claude:search" content="A personal 2027 study and career dashboard with a task list for every day, a year grid, monthly roadmap, projects, scholarships, resources, resume and portfolio checklist. Styled like a broadcast run sheet.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
 <style>
 /* layout: control room. Hero programme monitor with ring, preview beside it, year wall of months below */
 :root{--bg:#0a0c14;--panel:#141826;--panel2:#1c2133;--fg:#f2f3f8;--mut:#9aa3bb;--line:#272d43;--tally:#ff4d5e;--go:#2fe0a0;--amber:#ffbe3d;--cyan:#3fd0ff;--violet:#a98bff;--on:#0a0c14;--glow:.22;
@@ -75,8 +76,69 @@ h1{background-size:200% 100%;animation:shine 6s ease-in-out infinite alternate}@
 .bit{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:20;animation:fall 2s ease-in forwards}@keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.p{background-color:color-mix(in srgb,var(--panel) 88%,transparent)}
 .scan{height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--cyan),transparent) 0 0/40% 100% no-repeat var(--panel2);animation:scan 1.2s linear infinite}@keyframes scan{from{background-position:-60% 0}to{background-position:160% 0}}
+
+/* dark dashboard: sidebar, tight card grid, warm orange */
+:root:root:root{--bg:#0e0b0a;--panel:#181412;--panel2:#221d1a;--fg:#f6f1ec;--mut:#a39a93;--line:#2e2723;--tally:#ff7a2f;--go:#4ec98a;--amber:#ffb062;--cyan:#ffd2a8;--violet:#ff8f4d;--on:#1a0d04;color-scheme:dark;
+--disp:Manrope,system-ui,sans-serif;--body:Manrope,system-ui,sans-serif;--mono:Manrope,system-ui,sans-serif}
+html body{background:var(--bg);font-size:14px}
+html body main{max-width:1240px;gap:14px;align-content:start}
+.bars{display:none}.bit{display:none}
+h1{background:none;-webkit-text-fill-color:currentColor;color:var(--fg);animation:none;font-size:clamp(24px,4vw,32px);letter-spacing:-.02em}
+h2{font-size:16px;font-weight:700}
+.tc{border-radius:999px;font-weight:700}
+nav{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px;scrollbar-width:none}
+nav button{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:11px;text-align:left}
+nav button[aria-current=true]{background:var(--panel2);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+nav button::before{content:"";width:7px;height:7px;border-radius:2px;background:currentColor;opacity:.5;flex:none}
+nav button[aria-current=true]::before{background:var(--tally);opacity:1}
+button:hover{transform:none;filter:brightness(1.12)}
+@media(min-width:900px){
+ html body main{grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto auto 1fr}
+ main>*{grid-column:2}
+ nav{grid-column:1;grid-row:1/span 3;flex-direction:column;justify-content:flex-start;position:sticky;top:16px;align-self:start;min-height:calc(100vh - 80px)}
+ nav::before{content:"Run sheet";font-weight:800;font-size:18px;padding:12px 12px 18px;border-left:4px solid var(--tally);margin-bottom:6px}
+ nav button{flex:none;justify-content:flex-start;padding:11px 12px}
+}
+.p,.stats .p{border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:none;animation:none;padding:18px}
+.grid .p:hover{border-color:#5a3a27}
+.air{background:radial-gradient(520px 260px at 100% 0,#ff7a2f38,transparent 70%),var(--panel);border-color:#4a3022}
+.pre{border-color:var(--line)}
+.air .tag,.pre .tag,.tag{color:var(--mut);font-weight:700;letter-spacing:.04em}.air .tag{color:var(--tally)}.lamp{box-shadow:none;animation:none;width:8px;height:8px}
+.date{font-weight:800;font-size:clamp(28px,4vw,40px)}
+#view>.stats{order:-1;gap:14px}
+.stats b{font-size:36px;color:var(--fg);font-weight:800;letter-spacing:-.02em}
+#view>.stats .p:first-child{background:linear-gradient(145deg,#ffb26b,#f2621c 65%,#c9460d);border:0;color:#1a0d04}
+#view>.stats .p:first-child b,#view>.stats .p:first-child .mut{color:#1a0d04}
+label.t{background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+label.t:hover{transform:none;border-color:#5a3a27}
+label.t input{border-radius:6px;width:20px;height:20px;border-color:#6b5d54}
+label.t input:checked{background:var(--tally);border-color:var(--tally)}
+.kind{float:left;width:100%;font-weight:700}
+.duo{align-items:start}
+.Learn{--c:#ffb062!important}.Build{--c:#ff8f4d!important}.Hardware{--c:#e8c39a!important}.Practice{--c:#4ec98a!important}.Life,.Mine{--c:#ff7d73!important}
+.ring .fg{stroke:var(--tally)}
+.bar i{background:var(--tally)}
+.add input{border-style:solid}.add button{background:var(--tally);color:var(--on)}
+.mrow button{border-radius:4px}.mrow .full{background:var(--tally);box-shadow:none}.mrow .some{background:#7a4020}.mrow .now{background:#fff}
+.month{border-top:1px solid var(--line)}.month h2{color:var(--tally);font-size:22px}
+.enter>*,.enter>.duo,label.pop,label.pop input{animation:none}
+
+#waves{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.p,.stats .p,nav{background-color:#181412d9}
 </style><style>body{margin:0;min-height:100vh}main,#view,.p{grid-template-columns:minmax(0,1fr)}[hidden]{display:none!important}</style></head><body>
-<canvas id="bg" aria-hidden="true"></canvas>
+
+<canvas id="waves" aria-hidden="true"></canvas>
+<script>
+(()=>{const c=document.getElementById("waves"),g=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)");let w,h,raf=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0)}
+function draw(t){g.clearRect(0,0,w,h);
+ [[.15+.1*Math.sin(t/9000),.2,"255,122,47"],[.85+.1*Math.cos(t/11000),.75,"201,70,13"]].forEach(([x,y,col])=>{const r=Math.max(w,h)*.5,q=g.createRadialGradient(x*w,y*h,0,x*w,y*h,r);q.addColorStop(0,"rgba("+col+",.22)");q.addColorStop(1,"rgba("+col+",0)");g.fillStyle=q;g.fillRect(0,0,w,h)});
+ g.lineWidth=1.2;for(let n=0;n<14;n++){g.strokeStyle="rgba(255,"+(120+n*6)+",60,"+(.08+n*.014)+")";g.beginPath();
+  for(let x=0;x<=w+12;x+=12){const y=h*.72+n*9+Math.sin(x*.006+t*.0006+n*.22)*60*Math.sin(x*.0017-t*.00025+n*.08);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}}
+function loop(t){draw(t);raf=requestAnimationFrame(loop)}
+function start(){cancelAnimationFrame(raf);if(still.matches)draw(0);else raf=requestAnimationFrame(loop)}
+addEventListener("resize",()=>{size();start()});still.addEventListener("change",start);size();start()})();
+</script>
 <main>
 <div><div class="bars"></div><header><div><h1>2027 run sheet</h1><div class="mut">Daily plan, projects and progress</div></div><div class="tc" id="tc"></div></header></div>
 <nav id="nav"></nav><div id="sync" class="note mut">Loading your ticks…</div><div id="view" style="display:grid;gap:16px;min-width:0"></div>
@@ -223,23 +285,7 @@ render();
  if(!db||!id)return localMode();col=db.collection("data/users/"+id);
  col.onSnapshot(q=>{q.docs.forEach(d=>{if(!queue[d.id])state[d.id]={...d.data()}});if(!q.metadata.fromCache){ready=true;$("#sync").textContent="Ticks sync across your phone and PC."}render()},()=>{$("#sync").textContent="Sync stopped. Reload the page."})}catch(e){localMode()}})();
 </script>
-<script>
-/* live backdrop: a drifting neural net over broadcast audio waves */
-(()=>{const c=document.getElementById("bg"),g=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)");
-let w,h,pts=[],col={},raf=0,frame=0;
-const colors=()=>{const s=getComputedStyle(document.documentElement);for(const k of ["violet","cyan","tally","go"])col[k]=s.getPropertyValue("--"+k).trim()};
-function size(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);
- const n=Math.min(80,Math.round(w*h/15000));pts=Array.from({length:n},(_,i)=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,c:["violet","cyan","violet","tally"][i%4]}))}
-function draw(t){if(frame++%90===0)colors();g.clearRect(0,0,w,h);
- for(const p of pts){p.x=(p.x+p.vx+w)%w;p.y=(p.y+p.vy+h)%h}
- g.lineWidth=1;g.strokeStyle=col.violet;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){g.globalAlpha=(1-d/130)*.55;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
- g.globalAlpha=.75;for(const p of pts){g.fillStyle=col[p.c];g.beginPath();g.arc(p.x,p.y,2,0,7);g.fill()}
- ["tally","cyan","go"].forEach((k,n)=>{g.globalAlpha=.4;g.strokeStyle=col[k];g.lineWidth=2;g.beginPath();for(let x=0;x<=w+8;x+=8){const y=h-70-n*22+Math.sin(x*.008+t*.0011*(n+1)+n*2)*26*Math.sin(x*.0021+t*.0004);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()});
- g.globalAlpha=1}
-function loop(t){draw(t);raf=requestAnimationFrame(loop)}
-function start(){cancelAnimationFrame(raf);frame=0;if(still.matches)draw(0);else if(!document.hidden)raf=requestAnimationFrame(loop)}
-addEventListener("resize",()=>{size();start()});document.addEventListener("visibilitychange",start);still.addEventListener("change",start);size();start()})();
-</script>
+
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="config.js"></script><script src="sync.js"></script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script></body></html>
